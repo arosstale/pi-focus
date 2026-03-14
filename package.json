@@ -1,7 +1,7 @@
 {
   "name": "@artale/pi-focus",
-  "version": "1.0.0",
-  "description": "Focus timer for Pi. Pomodoro-style work sessions with break reminders. Stay productive.",
+  "version": "1.1.0",
+  "description": "Focus timer with productivity metrics for Pi. Tracks tok/min during focus vs break. Data-driven productivity.",
   "keywords": ["pi-package"],
   "license": "MIT",
   "author": "artale",
