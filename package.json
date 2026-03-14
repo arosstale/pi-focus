@@ -1,0 +1,12 @@
+{
+  "name": "@artale/pi-focus",
+  "version": "1.0.0",
+  "description": "Focus timer for Pi. Pomodoro-style work sessions with break reminders. Stay productive.",
+  "keywords": ["pi-package"],
+  "license": "MIT",
+  "author": "artale",
+  "repository": { "type": "git", "url": "https://github.com/arosstale/pi-focus.git" },
+  "files": ["src/extension.ts"],
+  "pi": { "extensions": ["src/extension.ts"] },
+  "peerDependencies": { "@mariozechner/pi-coding-agent": "*" }
+}
