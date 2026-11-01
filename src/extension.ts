@@ -10,7 +10,7 @@
  * /focus stats          — productivity metrics
  * /focus                — show status
  */
-import type { ExtensionAPI } from '@anthropic-ai/claude-code'
+import type { ExtensionAPI } from '@earendil-works/pi-coding-agent'
 
 interface FocusSession { start: number; end: number; tokens: number; messages: number; mode: 'focus' | 'break' }
 
@@ -110,7 +110,7 @@ export default function init(pi: ExtensionAPI) {
     }, breakDuration * 60000)
   }
 
-  pi.addCommand({ name: 'focus', description: 'Focus timer with productivity metrics',
+  pi.registerCommand('focus', {description: 'Focus timer with productivity metrics',
     handler: async (args) => {
       const parts = args.trim().split(/\s+/)
       const sub = parts[0]?.toLowerCase()
@@ -130,6 +130,6 @@ export default function init(pi: ExtensionAPI) {
     }
   })
 
-  pi.addTool({ name: 'focus_stats', description: 'Get focus productivity metrics — tok/min during focus vs break.',
-    parameters: { type: 'object', properties: {} }, handler: async () => formatStats() })
+  pi.registerTool({ name: 'focus_stats', label: 'focus_stats', description: 'Get focus productivity metrics — tok/min during focus vs break.',
+    parameters: { type: 'object', properties: {} }, execute: async () => formatStats() })
 }
